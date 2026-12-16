@@ -1,0 +1,58 @@
+{
+  "name": "env-cloak",
+  "displayName": "Env Cloak",
+  "description": "Oculta visualmente los valores de archivos .env* para compartir pantalla de forma segura, sin modificar el contenido real del archivo.",
+  "version": "0.1.0",
+  "publisher": "env-cloak",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "env",
+    "dotenv",
+    "cloak",
+    "mask",
+    "hide",
+    "secrets",
+    "privacy",
+    "screen share"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "env-cloak.toggleMask",
+        "title": "Alternar visibilidad de valores (.env)",
+        "category": "Env Cloak",
+        "icon": "$(eye-closed)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "env-cloak.toggleMask",
+          "when": "envCloak.isEnvFile",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "clean": "node -e \"require('fs').rmSync('out', { recursive: true, force: true })\""
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.5"
+  }
+}
